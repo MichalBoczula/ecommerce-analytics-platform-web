@@ -1,3 +1,3 @@
 # Workspace infrastructure
 
-Introduce the repository and generated Kiota client here once the platform publishes its first analytics OpenAPI contract. The baseline shell has no remote data source.
+Once the analytics contract is available, this layer will implement the repository port and map API responses to domain models. The preview works entirely in memory.

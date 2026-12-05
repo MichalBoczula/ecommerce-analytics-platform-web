@@ -1,0 +1,95 @@
+.shell {
+  background: #f4f6f1;
+  color: #173832;
+  min-height: 100vh;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.shell header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  background: #163c35;
+  color: white;
+  padding: 1.15rem 5vw;
+}
+.shell header strong {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.shell header i {
+  width: 4px;
+  height: 16px;
+  background: #ade59c;
+  box-shadow:
+    6px -4px #ade59c,
+    12px 2px #ade59c;
+  margin-right: 12px;
+}
+.shell header span {
+  font-size: 0.8rem;
+  color: #c8f3cf;
+}
+.shell main {
+  max-width: 47rem;
+  margin: auto;
+  padding: clamp(2.3rem, 7vw, 5rem) 1.15rem;
+}
+.overline,
+.shell aside span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #41675c;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.shell h1 {
+  letter-spacing: -0.06em;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin: 0.15rem 0;
+}
+.shell p {
+  line-height: 1.55;
+  margin: 0.4rem 0;
+}
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1rem;
+}
+.actions button {
+  border-radius: 2rem;
+  padding: 0.55rem 1.3rem;
+}
+.actions button:focus-visible {
+  outline: 3px solid #aa4d13;
+  outline-offset: 3px;
+}
+.shell section {
+  background: white;
+  border: 1px solid #c3d5c9;
+  border-top: 4px solid #287660;
+  border-radius: 12px;
+  padding: clamp(1.25rem, 4vw, 2.2rem);
+}
+.shell h2 {
+  font-size: 1.7rem;
+  letter-spacing: -0.035em;
+  margin: 0.45rem 0;
+}
+.shell aside {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #eff5ed;
+  border-radius: 8px;
+  display: grid;
+  gap: 0.45rem;
+}
+.shell footer {
+  font-size: 0.85rem;
+  color: #46635b;
+  margin-top: 1.2rem;
+}
