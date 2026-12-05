@@ -1,0 +1,43 @@
+<header>
+  <strong>Commerce Analytics</strong><span>Workspace preview</span>
+</header>
+<main>
+  <p class="eyebrow">Analysis workspace</p>
+  <h1>Explore your store</h1>
+  <p>Choose how you want to start an analysis.</p>
+  <div role="group" aria-label="Analysis mode">
+    <button
+      mat-stroked-button
+      type="button"
+      [attr.aria-pressed]="workspace.mode() === 'builder'"
+      (click)="workspace.choose('builder')"
+    >
+      Query Builder
+    </button>
+    <button
+      mat-stroked-button
+      type="button"
+      [attr.aria-pressed]="workspace.mode() === 'semantic'"
+      (click)="workspace.choose('semantic')"
+    >
+      Ask AI
+    </button>
+  </div>
+  <section aria-live="polite" aria-labelledby="mode-title">
+    <p class="eyebrow">Selected mode</p>
+    @if (workspace.mode() === 'builder') {
+    <h2 id="mode-title">Build a query</h2>
+    <p>
+      Metric, grouping and period controls will appear here when the catalog is
+      connected.
+    </p>
+    } @else {
+    <h2 id="mode-title">Ask a business question</h2>
+    <p>
+      Once the semantic service is connected, you can ask which brands led by
+      order value.
+    </p>
+    }
+  </section>
+  <footer>Data source · No snapshot connected</footer>
+</main>

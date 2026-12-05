@@ -1,0 +1,41 @@
+{
+  "name": "ecommerce-analytics-platform-web",
+  "version": "0.1.0",
+  "dependencies": {
+    "@angular/common": "21.2.25",
+    "@angular/compiler": "21.2.25",
+    "@angular/core": "21.2.25",
+    "@angular/platform-browser": "21.2.25",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.1",
+    "@angular/material": "^21.2.14",
+    "@angular/cdk": "^21.2.14",
+    "@angular/forms": "21.2.25",
+    "@ngrx/store": "^21.0.1",
+    "@ngrx/effects": "^21.0.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.28",
+    "@angular/cli": "^21.2.28",
+    "@angular/compiler-cli": "21.2.25",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.5",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2"
+  },
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" playwright.config.ts",
+    "test:e2e": "playwright test"
+  },
+  "overrides": {
+    "@angular/build": {
+      "undici": "7.30.1"
+    }
+  }
+}
