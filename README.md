@@ -1,33 +1,19 @@
 # Commerce Analytics | Web
 
-React 19, TypeScript and Vite power the analysis workspace for the [platform](https://github.com/MichalBoczula/ecommerce-analytics-platform). [Terraform](https://github.com/MichalBoczula/ecommerce-analytics-platform-terraform) owns infrastructure. EA-0 lets you switch between Query Builder and Ask AI using the mouse or keyboard. The examples illustrate the two modes. No dataset, service or model is connected.
+React 19, TypeScript, Vite, Redux Toolkit and Material UI. The manual builder compares historical order value by brand. It shows a ranked bar chart, table, total, applied period and snapshot metadata. Ask AI remains a preview.
 
-## Run locally
+## Local demo
 
-Use Node 24 and npm 11.
-
-```sh
-npm ci
-npm start
-```
-
-Open [the workspace](http://127.0.0.1:4200). Mode selection lives in memory and resets on reload.
+Check out the [platform F-02 revision](https://github.com/MichalBoczula/ecommerce-analytics-platform/tree/185235a203dd53a83fe80ad69518cfd5ede12ffb) in a sibling directory named ecommerce-analytics-platform. Install uv 0.13.9, Java 21 and Node 24. From the platform checkout run `uv run --locked --group pipeline python -m scripts.demo`. It publishes synthetic S1, stops Spark, then serves FastAPI on loopback port 8000 with a fixed synthetic analyst. In this repository run `npm ci` and `npm start`. Open [the workspace](http://127.0.0.1:4200), keep the November PLN defaults and select **Run analysis**. Expect A 200.00, B 130.00 and total 330.00 PLN. EUR returns a valid empty result. Browser sign-in and live Azure data are future work.
 
 ## Feature structure
 
-The workspace under src/app/features follows the [reporting portal](https://github.com/MichalBoczula/reporting-system-web) layout.
+Under src/app/features/analysis, domain owns the filter and result models and repository port. Infrastructure maps the generated OpenAPI types, checks response fields and sends same-origin requests. Redux stores the draft. RTK Query owns the submitted result. Presentation consumes useAnalysisFacade and shares one response between the chart and table. Changing draft filters leaves the applied period and currency visible. Monetary labels use exact decimal strings. Only relative bar lengths are converted to numbers.
 
-| Folder | Responsibility |
-|---|---|
-| domain/model | UI-facing analysis mode |
-| state | Redux Toolkit slice, actions and selector |
-| application | Typed React facade hook for reading state and selecting a mode |
-| presentation | Material UI controls and a colocated CSS module |
-| infrastructure | Reserved for API adapters and mappers when the contract is available |
-
-## Verify
+## Verification
 
 ```sh
+npm run generate:api
 npm run format:check
 npm test
 npm run build
@@ -35,4 +21,4 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-The build includes strict TypeScript checks. Vitest covers store behavior. Playwright starts Vite on port 4200 and runs pointer and keyboard checks at desktop and mobile viewport sizes. Stop any running dev server first. To use an existing Chromium binary, set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH to its absolute path. CI installs the matching browser.
+Stop both development servers before running Playwright. The test runner starts both checkouts. Set ANALYTICS_PLATFORM_DIR to the absolute platform directory if it lives elsewhere. CI pins the platform commit, compares the OpenAPI file and checks type generation. TS-08 and the empty state use the real synthetic API. Denied and unavailable UI tests simulate HTTP responses. The CI artifact contains desktop and mobile screenshots. [Tracking](https://majk-in-clouds.atlassian.net/browse/KAN-47).

@@ -16,9 +16,34 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: actions/checkout@v4
+        with:
+          repository: MichalBoczula/ecommerce-analytics-platform
+          ref: 185235a203dd53a83fe80ad69518cfd5ede12ffb
+          path: .platform
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.13.9'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: uv sync --locked --group pipeline
+        working-directory: .platform
+      - run: cmp contracts/openapi.json .platform/contracts/order-value/v1/openapi.json
       - run: npm ci
+      - run: npm run generate:api && git diff --exit-code src/app/shared/infrastructure
       - run: npm run format:check
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          ANALYTICS_PLATFORM_DIR: ${{ github.workspace }}/.platform
+          SPARK_LOCAL_IP: 127.0.0.1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-analysis
+          path: test-results/**/ranking.png
+          if-no-files-found: error

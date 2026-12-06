@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('switches analysis modes without a connected dataset', async ({
-  page,
-}) => {
+test('switches analysis modes', async ({ page }) => {
   await page.goto('/');
   const builder = page.getByRole('button', { name: 'Query Builder' });
   const semantic = page.getByRole('button', { name: 'Ask AI' });
@@ -19,7 +17,9 @@ test('switches analysis modes without a connected dataset', async ({
   await expect(
     page.getByRole('heading', { name: 'Build a query' }),
   ).toBeVisible();
-  await expect(page.getByText(/No snapshot connected/)).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Run analysis' }),
+  ).toBeVisible();
 });
 
 test('supports keyboard selection and fits the viewport', async ({ page }) => {
