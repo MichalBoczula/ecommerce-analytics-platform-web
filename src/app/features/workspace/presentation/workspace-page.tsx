@@ -1,3 +1,4 @@
+import { AnalysisPanel } from '../../analysis/presentation/analysis-panel';
 import Button from '@mui/material/Button';
 import { useWorkspaceFacade } from '../application/use-workspace-facade';
 import styles from './workspace-page.module.css';
@@ -6,7 +7,7 @@ const content = {
     label: 'Query Builder',
     heading: 'Build a query',
     description:
-      'Choose a metric, a grouping and a period once your catalog is connected.',
+      'Compare ordered item value by brand. Created and paid orders are valued at their historical prices.',
     example: 'Order value · By brand · November',
   },
   semantic: {
@@ -27,7 +28,7 @@ export function WorkspacePage() {
           <i aria-hidden="true" />
           Commerce Analytics
         </strong>
-        <span>Workspace preview</span>
+        <span>Analytics workspace</span>
       </header>
       <main>
         <p className={styles.overline}>Analysis workspace</p>
@@ -51,12 +52,16 @@ export function WorkspacePage() {
           <p className={styles.overline}>Selected mode</p>
           <h2 id="mode-title">{current.heading}</h2>
           <p>{current.description}</p>
-          <aside>
-            <span>Example analysis</span>
-            <strong>{current.example}</strong>
-          </aside>
+          {mode === 'builder' ? (
+            <AnalysisPanel />
+          ) : (
+            <aside>
+              <span>Example analysis</span>
+              <strong>{current.example}</strong>
+            </aside>
+          )}
         </section>
-        <footer>Data source · No snapshot connected</footer>
+        <footer>Commerce Analytics · Manual analysis</footer>
       </main>
     </div>
   );

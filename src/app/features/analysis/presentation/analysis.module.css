@@ -1,0 +1,68 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.8rem;
+  margin: 1.25rem 0;
+}
+.fields label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.fields input,
+.fields select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #78958b;
+  border-radius: 0.4rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.results {
+  border-top: 1px solid #c4d4cc;
+  margin-top: 2rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.total {
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+.chart {
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.chart figcaption,
+.table caption {
+  font-weight: 700;
+  text-align: left;
+}
+.track {
+  margin-top: 0.3rem;
+  background: #e6eee9;
+  border-radius: 0.3rem;
+  overflow: hidden;
+}
+.track div {
+  background: #287660;
+  height: 0.65rem;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: left;
+  border-bottom: 1px solid #c4d4cc;
+  padding: 0.5rem;
+}
+.table th:last-child,
+.table td {
+  text-align: right;
+}
