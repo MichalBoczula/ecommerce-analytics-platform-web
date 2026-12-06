@@ -1,0 +1,77 @@
+.report {
+  border-top: 1px solid #c3d5c9;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.head h3,
+.report h4 {
+  margin: 0;
+}
+.head span {
+  border: 1px solid #bfd0c3;
+  border-radius: 1rem;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+}
+.amount {
+  background: #173c35;
+  color: white;
+  border-radius: 0.6rem;
+  display: grid;
+  padding: 1.2rem;
+  margin: 1rem 0;
+}
+.amount strong {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+.amount span {
+  color: #d2eacf;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #eff5ed;
+  padding: 0.8rem 0.4rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.counts div + div {
+  border-left: 1px solid #c3d5c9;
+}
+.counts dd {
+  margin: 0;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+.source {
+  font-size: 0.82rem;
+  color: #41675c;
+  margin-bottom: 0;
+}
+.source dt {
+  font-weight: 700;
+  margin-top: 0.6rem;
+}
+.source dd {
+  margin: 0;
+}
+.source time {
+  display: inline-block;
+}
+.warning {
+  background: #fff3d9;
+  color: #674107;
+  padding: 0.9rem;
+  border-radius: 0.5rem;
+}
