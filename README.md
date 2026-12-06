@@ -4,7 +4,7 @@ React 19, TypeScript, Vite, Redux Toolkit and Material UI. The manual builder co
 
 ## Local demo
 
-Check out the [platform F-02 revision](https://github.com/MichalBoczula/ecommerce-analytics-platform/tree/185235a203dd53a83fe80ad69518cfd5ede12ffb) in a sibling directory named ecommerce-analytics-platform. Install uv 0.13.9, Java 21 and Node 24. From the platform checkout run `uv run --locked --group pipeline python -m scripts.demo`. It publishes synthetic S1, stops Spark, then serves FastAPI on loopback port 8000 with a fixed synthetic analyst. In this repository run `npm ci` and `npm start`. Open [the workspace](http://127.0.0.1:4200), keep the November PLN defaults and select **Run analysis**. Expect A 200.00, B 130.00 and total 330.00 PLN. EUR returns a valid empty result. Browser sign-in and live Azure data are future work.
+Check out the [platform F-02 revision](https://github.com/MichalBoczula/ecommerce-analytics-platform/tree/f187fac241ff64ba61d74b490cd796936120fdef) in a sibling directory named ecommerce-analytics-platform. Install uv 0.13.9, Java 21 and Node 24. From the platform checkout run `uv run --locked --group pipeline python -m scripts.demo`. It publishes synthetic S1, stops Spark, then serves FastAPI on loopback port 8000 with a fixed synthetic analyst. In this repository run `npm ci` and `npm start`. Open [the workspace](http://127.0.0.1:4200), keep the November PLN defaults and select **Run analysis**. Expect A 200.00, B 130.00 and total 330.00 PLN. EUR returns a valid empty result. Browser sign-in and live Azure data are future work.
 
 ## Feature structure
 

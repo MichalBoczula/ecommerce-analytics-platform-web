@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MichalBoczula/ecommerce-analytics-platform
-          ref: 185235a203dd53a83fe80ad69518cfd5ede12ffb
+          ref: f187fac241ff64ba61d74b490cd796936120fdef
           path: .platform
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
