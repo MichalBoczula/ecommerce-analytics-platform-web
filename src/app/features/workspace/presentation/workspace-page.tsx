@@ -1,9 +1,16 @@
+import { SettlementPanel } from '../../settlement/presentation/settlement-panel';
 import { AskAiPanel } from '../../questions/presentation/ask-ai-panel';
 import { AnalysisPanel } from '../../analysis/presentation/analysis-panel';
 import Button from '@mui/material/Button';
 import { useWorkspaceFacade } from '../application/use-workspace-facade';
 import styles from './workspace-page.module.css';
 const content = {
+  settlement: {
+    label: 'Payments & invoices',
+    heading: 'Track order settlements',
+    description:
+      'Select when orders were placed. Payments and invoices reflect the published snapshot, including later confirmations. Cancelled orders are excluded.',
+  },
   builder: {
     label: 'Query Builder',
     heading: 'Build a query',
@@ -34,7 +41,7 @@ export function WorkspacePage() {
         <h1>Explore your store</h1>
         <p>Choose how you want to start an analysis.</p>
         <div role="group" aria-label="Analysis mode" className={styles.actions}>
-          {(['builder', 'semantic'] as const).map((key) => (
+          {(['builder', 'semantic', 'settlement'] as const).map((key) => (
             <Button
               key={key}
               type="button"
@@ -51,7 +58,13 @@ export function WorkspacePage() {
           <p className={styles.overline}>Selected mode</p>
           <h2 id="mode-title">{current.heading}</h2>
           <p>{current.description}</p>
-          {mode === 'builder' ? <AnalysisPanel /> : <AskAiPanel />}
+          {mode === 'builder' ? (
+            <AnalysisPanel />
+          ) : mode === 'settlement' ? (
+            <SettlementPanel />
+          ) : (
+            <AskAiPanel />
+          )}
         </section>
         <footer>Commerce Analytics · Analysis workspace</footer>
       </main>

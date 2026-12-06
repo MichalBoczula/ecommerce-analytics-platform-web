@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/order-cohort-settlements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run Settlement */
+        post: operations["runOrderCohortSettlement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -149,6 +166,19 @@ export interface components {
              */
             status: "ok";
         };
+        /** InvoiceCounts */
+        InvoiceCounts: {
+            /** Completed */
+            completed: number;
+            /** Failed */
+            failed: number;
+            /** Generating */
+            generating: number;
+            /** Missing */
+            missing: number;
+            /** Outstanding */
+            outstanding: number;
+        };
         /** @enum {string} */
         Locale: "pl-PL" | "en-GB";
         /** QuestionRequest */
@@ -173,12 +203,89 @@ export interface components {
         };
         /** @enum {string} */
         Reason: "metric_unavailable" | "grouping_unavailable" | "period_unavailable" | "currency_unavailable" | "constraint_unavailable";
+        /** ReconciliationWarning */
+        ReconciliationWarning: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "created_with_confirmation" | "paid_without_confirmation" | "cancelled_with_confirmation" | "invoice_without_confirmation" | "amount_mismatch";
+            /** Order Count */
+            order_count: number;
+        };
         /** Row */
         Row: {
             /** Brand */
             brand: string;
             /** Value */
             value: string;
+        };
+        /** SettlementFilters */
+        SettlementFilters: {
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "PLN" | "EUR";
+            /**
+             * End Date Exclusive
+             * Format: date
+             */
+            end_date_exclusive: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
+        /** SettlementResult */
+        SettlementResult: {
+            /** Cohort Order Count */
+            cohort_order_count: number;
+            /** Confirmed Amount */
+            confirmed_amount: string;
+            /** Confirmed Order Count */
+            confirmed_order_count: number;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "PLN" | "EUR";
+            /**
+             * End Date Exclusive
+             * Format: date
+             */
+            end_date_exclusive: string;
+            invoices: components["schemas"]["InvoiceCounts"];
+            /**
+             * Metric Revision
+             * @constant
+             */
+            metric_revision: "v1";
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /** Snapshot Id */
+            snapshot_id: string;
+            /**
+             * Source Window End
+             * Format: date-time
+             */
+            source_window_end: string;
+            /**
+             * Source Window Start
+             * Format: date-time
+             */
+            source_window_start: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /** Warnings */
+            warnings: components["schemas"]["ReconciliationWarning"][];
         };
         /** UnsupportedResponse */
         UnsupportedResponse: {
@@ -318,6 +425,60 @@ export interface operations {
                 content?: never;
             };
             /** @description Interpreter unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    runOrderCohortSettlement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettlementFilters"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementResult"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Access denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Published dataset unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;

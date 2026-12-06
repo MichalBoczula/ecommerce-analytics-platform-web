@@ -1,1 +1,1 @@
-export type AnalysisMode = 'builder' | 'semantic';
+export type AnalysisMode = 'builder' | 'semantic' | 'settlement';
