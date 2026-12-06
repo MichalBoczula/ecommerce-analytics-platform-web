@@ -34,7 +34,7 @@ test('supports keyboard selection and fits the viewport', async ({ page }) => {
   await expect(semantic).toHaveAttribute('aria-pressed', 'true');
   await expect(builder).toHaveAttribute('aria-pressed', 'false');
   await expect(
-    page.getByText('Which brands led by order value in November?'),
+    page.getByRole('textbox', { name: 'Business question' }),
   ).toBeVisible();
   expect(
     await page.evaluate(

@@ -1,14 +1,18 @@
+import { questionApi } from './features/questions/state/questions';
 import { configureStore } from '@reduxjs/toolkit';
 import { workspaceReducer } from './features/workspace/state/workspace.slice';
 import { analysisApi, filterSlice } from './features/analysis/state/analysis';
 export function createAppStore() {
   return configureStore({
+    devTools: false,
     reducer: {
+      [questionApi.reducerPath]: questionApi.reducer,
       workspace: workspaceReducer,
       filters: filterSlice.reducer,
       [analysisApi.reducerPath]: analysisApi.reducer,
     },
-    middleware: (get) => get().concat(analysisApi.middleware),
+    middleware: (get) =>
+      get().concat(analysisApi.middleware, questionApi.middleware),
   });
 }
 type AppStore = ReturnType<typeof createAppStore>;

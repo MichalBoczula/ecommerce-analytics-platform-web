@@ -1,3 +1,4 @@
+import { AskAiPanel } from '../../questions/presentation/ask-ai-panel';
 import { AnalysisPanel } from '../../analysis/presentation/analysis-panel';
 import Button from '@mui/material/Button';
 import { useWorkspaceFacade } from '../application/use-workspace-facade';
@@ -8,14 +9,12 @@ const content = {
     heading: 'Build a query',
     description:
       'Compare ordered item value by brand. Created and paid orders are valued at their historical prices.',
-    example: 'Order value · By brand · November',
   },
   semantic: {
     label: 'Ask AI',
     heading: 'Ask a business question',
     description:
-      'Once the semantic service is connected, describe the analysis in your own words.',
-    example: 'Which brands led by order value in November?',
+      'Describe an analysis in English or Polish. Review the proposed filters before querying your data.',
   },
 } as const;
 export function WorkspacePage() {
@@ -52,16 +51,9 @@ export function WorkspacePage() {
           <p className={styles.overline}>Selected mode</p>
           <h2 id="mode-title">{current.heading}</h2>
           <p>{current.description}</p>
-          {mode === 'builder' ? (
-            <AnalysisPanel />
-          ) : (
-            <aside>
-              <span>Example analysis</span>
-              <strong>{current.example}</strong>
-            </aside>
-          )}
+          {mode === 'builder' ? <AnalysisPanel /> : <AskAiPanel />}
         </section>
-        <footer>Commerce Analytics · Manual analysis</footer>
+        <footer>Commerce Analytics · Analysis workspace</footer>
       </main>
     </div>
   );
