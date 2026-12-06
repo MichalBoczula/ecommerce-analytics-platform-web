@@ -22,6 +22,12 @@ export function useAnalysisFacade() {
     update: (change: Partial<Filters>) =>
       dispatch(filterSlice.actions.changed(change)),
     valid,
+    runWith: (next: Filters) => {
+      if (next.start && next.end && next.start < next.end && !isLoading) {
+        dispatch(filterSlice.actions.changed(next));
+        void submit(next);
+      }
+    },
     run: () => {
       if (valid && !isLoading) void submit(filters);
     },

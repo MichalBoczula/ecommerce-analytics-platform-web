@@ -1,0 +1,42 @@
+.question {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.3rem 0;
+}
+.question label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+.question textarea,
+.question select {
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  padding: 0.6rem;
+  border: 1px solid #78958b;
+  border-radius: 0.45rem;
+}
+.question textarea {
+  width: 100%;
+  resize: vertical;
+}
+.question select {
+  max-width: 12rem;
+}
+.question p {
+  font-size: 0.87rem;
+}
+.notice,
+.review {
+  border-top: 1px solid #a9beb1;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+}
+.review h3 {
+  margin: 0.5rem 0;
+}
+.review form {
+  margin-bottom: 0.5rem;
+}

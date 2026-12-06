@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: MichalBoczula/ecommerce-analytics-platform
-          ref: f187fac241ff64ba61d74b490cd796936120fdef
+          ref: 26b92a2f79599b81d5349eac3f96ba9687af18ad
           path: .platform
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
@@ -46,4 +46,9 @@ jobs:
         with:
           name: brand-analysis
           path: test-results/**/ranking.png
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ask-ai-review
+          path: test-results/**/proposal.png
           if-no-files-found: error

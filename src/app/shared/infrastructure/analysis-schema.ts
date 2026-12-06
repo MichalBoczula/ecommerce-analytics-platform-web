@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analysis-proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Interpret Question */
+        post: operations["interpretQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -105,6 +122,25 @@ export interface components {
             /** Total */
             total: string;
         };
+        /** ClarificationResponse */
+        ClarificationResponse: {
+            /** Fields */
+            fields: components["schemas"]["FieldName"][];
+            /** Message */
+            message: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            status: "clarification_required";
+        };
+        /** @enum {string} */
+        FieldName: "metric" | "group_by" | "period" | "currency";
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -113,12 +149,60 @@ export interface components {
              */
             status: "ok";
         };
+        /** @enum {string} */
+        Locale: "pl-PL" | "en-GB";
+        /** QuestionRequest */
+        QuestionRequest: {
+            locale: components["schemas"]["Locale"];
+            /** Question */
+            question: string;
+        };
+        /** ReadyResponse */
+        ReadyResponse: {
+            candidate: components["schemas"]["AnalysisRequest"];
+            /**
+             * Metric Revision
+             * @constant
+             */
+            metric_revision: "v1";
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            status: "ready";
+        };
+        /** @enum {string} */
+        Reason: "metric_unavailable" | "grouping_unavailable" | "period_unavailable" | "currency_unavailable" | "constraint_unavailable";
         /** Row */
         Row: {
             /** Brand */
             brand: string;
             /** Value */
             value: string;
+        };
+        /** UnsupportedResponse */
+        UnsupportedResponse: {
+            /** Message */
+            message: string;
+            reason: components["schemas"]["Reason"];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            status: "unsupported";
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
         };
     };
     responses: never;
@@ -173,6 +257,67 @@ export interface operations {
                 content?: never;
             };
             /** @description Published dataset unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    interpretQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadyResponse"] | components["schemas"]["ClarificationResponse"] | components["schemas"]["UnsupportedResponse"];
+                };
+            };
+            /** @description Authentication required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Access denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Invalid provider output */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Interpreter unavailable */
             503: {
                 headers: {
                     [name: string]: unknown;
