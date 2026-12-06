@@ -33,7 +33,9 @@ test('supports keyboard selection and fits the viewport', async ({ page }) => {
   await page.keyboard.press('Space');
   await expect(semantic).toHaveAttribute('aria-pressed', 'true');
   await expect(builder).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByLabel('Business question')).toBeVisible();
+  await expect(
+    page.getByRole('textbox', { name: 'Business question' }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
