@@ -52,18 +52,17 @@ export function AskAiPanel() {
             <option value="pl-PL">Polski</option>
           </select>
         </label>
-        <label>
-          Business question
-          <textarea
-            rows={3}
-            ref={text}
-            lang={input.locale}
-            maxLength={1000}
-            value={input.question}
-            onChange={(e) => change({ question: e.target.value })}
-            aria-describedby="example"
-          />
-        </label>
+        <label htmlFor="business-question">Business question</label>
+        <textarea
+          id="business-question"
+          rows={3}
+          ref={text}
+          lang={input.locale}
+          maxLength={1000}
+          value={input.question}
+          onChange={(e) => change({ question: e.target.value })}
+          aria-describedby="example"
+        />
         <p id="example">
           Example · <span lang={input.locale}>{examples[input.locale]}</span>
         </p>
